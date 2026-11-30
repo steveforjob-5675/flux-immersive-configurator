@@ -1,0 +1,27 @@
+# macOS 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# 依赖与缓存
+node_modules/
+.npm-cache/
+*.tsbuildinfo
+
+# Office 临时锁文件
+~$*.xlsx
+~$*.docx
+
+# 开发过程截图/调试产物（非交付物）
+flux-configurator/check-*.png
+flux-configurator/mobile-*.png
+flux-configurator/preview*.png
+flux-configurator/ui3-*.png
+
+# WorkBuddy 内部文件（工作日志、应用记录、标记文件）
+.workbuddy/
+.wbapp_*.genie
+
+# 调试/临时
+*.log

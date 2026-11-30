@@ -1,0 +1,428 @@
+{
+  "scenes": [
+    {
+      "id": "SCENE-PROSCENIUM",
+      "name": "镜框式舞台",
+      "note": ""
+    },
+    {
+      "id": "SCENE-OPEN",
+      "name": "开放式舞台",
+      "note": ""
+    }
+  ],
+  "speakers": [
+    {
+      "scene": "镜框式舞台",
+      "model": "JBL VRX32-LA",
+      "minQty": "15 只起",
+      "drive": "无源",
+      "powerW": 1200,
+      "maxSpl": 133,
+      "impedance": 8,
+      "note": "参考值待核实"
+    },
+    {
+      "scene": "镜框式舞台",
+      "model": "JBL PRX935",
+      "minQty": "5 只起",
+      "drive": "有源",
+      "powerW": 2000,
+      "maxSpl": 139,
+      "impedance": "不适用",
+      "note": "参考值待核实"
+    },
+    {
+      "scene": "开放式舞台",
+      "model": "JBL PRX-912",
+      "minQty": "18 只起",
+      "drive": "有源",
+      "powerW": 1500,
+      "maxSpl": 136,
+      "impedance": "不适用",
+      "note": "参考值待核实"
+    },
+    {
+      "scene": "开放式舞台",
+      "model": "JBL EON712",
+      "minQty": "9 只起",
+      "drive": "有源",
+      "powerW": 1300,
+      "maxSpl": 127,
+      "impedance": "不适用",
+      "note": "型号已统一为 EON712；参数待核实"
+    }
+  ],
+  "subs": [
+    {
+      "fullRange": "JBL VRX32-LA",
+      "model": "JBL VRX918S",
+      "bind": "强制绑定",
+      "drive": "无源",
+      "powerW": 800,
+      "maxSpl": 131,
+      "impedance": 8,
+      "recommendQty": "5 只",
+      "qtyRule": "可随意填写",
+      "note": "镜框式舞台；参考值待核实"
+    },
+    {
+      "fullRange": "JBL PRX935",
+      "model": "JBL PRX918XLF",
+      "bind": "强制绑定",
+      "drive": "有源",
+      "powerW": 2000,
+      "maxSpl": 139,
+      "impedance": "不适用",
+      "recommendQty": "4 只",
+      "qtyRule": "可随意填写",
+      "note": "镜框式场景推荐 4 只；参数参考值待核实"
+    },
+    {
+      "fullRange": "JBL PRX-912",
+      "model": "JBL PRX918XLF",
+      "bind": "强制绑定",
+      "drive": "有源",
+      "powerW": 2000,
+      "maxSpl": 139,
+      "impedance": "不适用",
+      "recommendQty": "6 只",
+      "qtyRule": "可随意填写",
+      "note": "开放式场景推荐 6 只；参数参考值待核实"
+    },
+    {
+      "fullRange": "JBL EON712",
+      "model": "JBL EON718S",
+      "bind": "强制绑定",
+      "drive": "有源",
+      "powerW": 1500,
+      "maxSpl": 131,
+      "impedance": "不适用",
+      "recommendQty": "2 只",
+      "qtyRule": "可随意填写",
+      "note": "参考值待核实"
+    }
+  ],
+  "amplifiers": [
+    {
+      "model": "JBL DSI LA4-D",
+      "channels": 4,
+      "ohm16": null,
+      "ohm8": 1300,
+      "ohm4": 2200,
+      "ohm2": 1200,
+      "bridge16": null,
+      "bridge8": 4000,
+      "bridge4": 2300,
+      "note": "16Ω 参数未提供"
+    },
+    {
+      "model": "Crown DCi 4|1250DA",
+      "channels": 4,
+      "ohm16": 625,
+      "ohm8": 1250,
+      "ohm4": 1250,
+      "ohm2": 1250,
+      "bridge16": 2500,
+      "bridge8": 2500,
+      "bridge4": 2500,
+      "note": ""
+    }
+  ],
+  "routing": [
+    {
+      "plan": "方案一：音频处理器套装",
+      "product": "BSS BLU-806DA",
+      "desc": "网络数字音频处理器",
+      "qtyRule": "1 台",
+      "constraint": "核心设备",
+      "note": "",
+      "brand": "BSS",
+      "model": "BLU-806DA",
+      "brandConfirmed": true,
+      "autoKind": null
+    },
+    {
+      "plan": "方案一：音频处理器套装",
+      "product": "Analog Input Card",
+      "desc": "数字音频输入卡",
+      "qtyRule": "1 张（必配）",
+      "constraint": "必配组件",
+      "note": "",
+      "brand": "BSS",
+      "model": "Analog Input Card",
+      "brandConfirmed": true,
+      "autoKind": null
+    },
+    {
+      "plan": "方案一：音频处理器套装",
+      "product": "Analog Output Card",
+      "desc": "数字音频输出卡",
+      "qtyRule": "由扬声器数量决定，每张 4 通道接 4 只",
+      "constraint": "输出卡 + 输入卡 ≤ 4 张；输入卡固定 1 张 → 输出卡最多 3 张（12 通道）",
+      "note": "数量按全频+超低合计（已确认）",
+      "brand": "BSS",
+      "model": "Analog Output Card",
+      "brandConfirmed": true,
+      "autoKind": "outputCard"
+    },
+    {
+      "plan": "方案一：音频处理器套装",
+      "product": "BOB2",
+      "desc": "数字音频扩展接口",
+      "qtyRule": "输出卡通道不足时选配，单台 8 通道输出",
+      "constraint": "无数量限制",
+      "note": "仅当输出卡通道总数无法满足扬声器数量时选配",
+      "brand": "BSS",
+      "model": "BOB2",
+      "brandConfirmed": true,
+      "autoKind": "bob2"
+    },
+    {
+      "plan": "方案二：数字调音台套装",
+      "product": "SoundCraft Impact",
+      "desc": "数字调音台",
+      "qtyRule": "1 台",
+      "constraint": "提供 16 个模拟通道输出；若扬声器总数量 > 16（含超低），则本套装不可选",
+      "note": "口径已确认",
+      "brand": "SoundCraft",
+      "model": "Impact",
+      "brandConfirmed": true,
+      "autoKind": null
+    }
+  ],
+  "engines": [
+    {
+      "set": "旗舰套装（硬件版）",
+      "product": "SuperFLUX Dimension9",
+      "desc": "沉浸声核心主机",
+      "qty": "1 台",
+      "note": "",
+      "brand": "FLUX",
+      "model": "SuperFLUX Dimension9",
+      "brandConfirmed": true
+    },
+    {
+      "set": "旗舰套装（硬件版）",
+      "product": "Core 128/256",
+      "desc": "核心处理器",
+      "qty": "1 台",
+      "note": "128 / 256 为两种规格，请确认如何选",
+      "brand": "FLUX",
+      "model": "Core 128/256",
+      "brandConfirmed": true
+    },
+    {
+      "set": "旗舰套装（软件版）",
+      "product": "SPAT Revolution Ultimate",
+      "desc": "沉浸声创作软件",
+      "qty": "1 套",
+      "note": "描述为行业通用叫法，请校对",
+      "brand": "FLUX",
+      "model": "SPAT Revolution Ultimate",
+      "brandConfirmed": true
+    },
+    {
+      "set": "旗舰套装（软件版）",
+      "product": "WFS Plugin",
+      "desc": "算法扩展",
+      "qty": "1 套",
+      "note": "",
+      "brand": "FLUX",
+      "model": "WFS Plugin",
+      "brandConfirmed": true
+    },
+    {
+      "set": "专业套装",
+      "product": "SuperFLUX Dimension6",
+      "desc": "沉浸声主机",
+      "qty": "1 台",
+      "note": "",
+      "brand": "FLUX",
+      "model": "SuperFLUX Dimension6",
+      "brandConfirmed": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "step": "① 场景",
+      "name": "两种基础场景",
+      "type": "硬约束",
+      "condition": "用户选择场景",
+      "result": "仅镜框式舞台 / 开放式舞台可选",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R02",
+      "step": "② 全频",
+      "name": "场景匹配全频型号",
+      "type": "硬约束",
+      "condition": "场景 = 镜框式舞台",
+      "result": "可选 VRX32-LA（≥15）、PRX935（≥5）",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R03",
+      "step": "② 全频",
+      "name": "场景匹配全频型号",
+      "type": "硬约束",
+      "condition": "场景 = 开放式舞台",
+      "result": "可选 PRX-912（≥18）、EON712（≥9）",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R04",
+      "step": "③ 超低",
+      "name": "超低强制绑定",
+      "type": "硬约束",
+      "condition": "已选全频 = VRX32-LA",
+      "result": "超低唯一为 VRX918S",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R05",
+      "step": "③ 超低",
+      "name": "超低强制绑定",
+      "type": "硬约束",
+      "condition": "已选全频 = PRX935",
+      "result": "超低唯一为 PRX918XLF",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R06",
+      "step": "③ 超低",
+      "name": "超低强制绑定",
+      "type": "硬约束",
+      "condition": "已选全频 = PRX-912",
+      "result": "超低唯一为 PRX918XLF",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R07",
+      "step": "③ 超低",
+      "name": "超低强制绑定",
+      "type": "硬约束",
+      "condition": "已选全频 = EON712",
+      "result": "超低唯一为 EON718S",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R08",
+      "step": "③ 超低",
+      "name": "超低数量规则",
+      "type": "软提示",
+      "condition": "选定超低型号",
+      "result": "数量客户自填，默认推荐值（VRX918S 5 / PRX918XLF：镜框式 4、开放式 6 / EON718S 2）",
+      "status": "已确认",
+      "note": "未绑定的超低型号行已删除"
+    },
+    {
+      "id": "R09",
+      "step": "④ 功放",
+      "name": "有源跳过功放",
+      "type": "流程跳转",
+      "condition": "全频 + 超低均为有源",
+      "result": "跳过步骤④",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R10",
+      "step": "④ 功放",
+      "name": "无源选功放",
+      "type": "硬约束",
+      "condition": "配置含无源扬声器",
+      "result": "调用「功放计算」表，可选结论为「可选」的功放",
+      "status": "已确认",
+      "note": "两款功放由公式自动判断"
+    },
+    {
+      "id": "R17",
+      "step": "④ 功放",
+      "name": "单通道优先",
+      "type": "硬约束",
+      "condition": "单通道与桥接的功率均满足需求",
+      "result": "自动选单通道（台数少一半、成本低、接线简单）",
+      "status": "已确认",
+      "note": "V4 新增；用户确认口径"
+    },
+    {
+      "id": "R18",
+      "step": "④ 功放",
+      "name": "2Ω 禁止桥接",
+      "type": "硬约束",
+      "condition": "扬声器阻抗 = 2Ω",
+      "result": "桥接判为禁止，仅可用单通道模式",
+      "status": "已确认",
+      "note": "V4 新增；避免每通道 1Ω 负载"
+    },
+    {
+      "id": "R11",
+      "step": "⑤ 路由",
+      "name": "有源触发信号路由",
+      "type": "流程跳转",
+      "condition": "配置含 ≥1 只有源扬声器",
+      "result": "进入方案一 / 方案二选择",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R12",
+      "step": "⑤ 方案一",
+      "name": "输入卡必配",
+      "type": "硬约束",
+      "condition": "选择方案一",
+      "result": "BLU-806DA ×1 + 输入卡 ×1（必配）",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R13",
+      "step": "⑤ 方案一",
+      "name": "输出卡数量",
+      "type": "硬约束",
+      "condition": "选择方案一",
+      "result": "每张 4 通道接 4 只；输出卡 + 输入卡 ≤ 4 张（输出卡 ≤ 3）",
+      "status": "已确认",
+      "note": "数量按全频+超低合计"
+    },
+    {
+      "id": "R14",
+      "step": "⑤ 方案一",
+      "name": "BOB2 补充",
+      "type": "软提示",
+      "condition": "输出卡通道数 < 扬声器数量",
+      "result": "选配 BOB2，每台 8 通道，无数量限制",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R15",
+      "step": "⑤ 方案二",
+      "name": "调音台通道限制",
+      "type": "硬约束",
+      "condition": "扬声器总数量（含超低）> 16",
+      "result": "方案二不可选（隐藏）",
+      "status": "已确认",
+      "note": ""
+    },
+    {
+      "id": "R16",
+      "step": "⑥ 引擎",
+      "name": "三套引擎三选一",
+      "type": "硬约束",
+      "condition": "用户选择套装",
+      "result": "旗舰硬件版 / 旗舰软件版 / 专业套装（互斥）",
+      "status": "已确认",
+      "note": ""
+    }
+  ]
+}
