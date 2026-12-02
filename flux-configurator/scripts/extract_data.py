@@ -28,31 +28,42 @@ data["scenes"] = [
     for r in rows_of("应用场景")
 ]
 
-# 全频扬声器
+def clean(v):
+    """型号 / 等级等文本去掉首尾空格，避免模板录入空格导致绑定匹配失败。"""
+    return v.strip() if isinstance(v, str) else v
+
+
+# 全频扬声器：r[1]场景 r[2]型号 r[3]等级 r[4]描述 r[5]最小数量 r[6]驱动
+#              r[7..9]功率/声压/阻抗 r[10]备注
 data["speakers"] = [
     {
-        "scene": r[1], "model": r[2], "minQty": r[3], "drive": r[4],
-        "powerW": r[5], "maxSpl": r[6], "impedance": r[7], "note": r[8] or "",
+        "scene": r[1], "model": clean(r[2]), "level": clean(r[3]) or "", "desc": clean(r[4]) or "",
+        "minQty": r[5], "drive": r[6],
+        "powerW": r[7], "maxSpl": r[8], "impedance": r[9], "note": r[10] or "",
     }
     for r in rows_of("主扩全频扬声器")
 ]
 
-# 超低绑定
+# 绑定扬声器：r[1]全频 r[2]型号 r[3]等级 r[4]类别(超低/吸顶) r[5]描述 r[6]绑定方式 r[7]驱动
+#              r[8..10]功率/声压/阻抗 r[11]推荐数量 r[12]数量规则 r[13]备注
 data["subs"] = [
     {
-        "fullRange": r[1], "model": r[2], "bind": r[3], "drive": r[4],
-        "powerW": r[5], "maxSpl": r[6], "impedance": r[7],
-        "recommendQty": r[8], "qtyRule": r[9], "note": r[10] or "",
+        "fullRange": clean(r[1]), "model": clean(r[2]), "level": clean(r[3]) or "",
+        "kind": r[4], "desc": clean(r[5]) or "",
+        "bind": r[6], "drive": r[7],
+        "powerW": r[8], "maxSpl": r[9], "impedance": r[10],
+        "recommendQty": r[11], "qtyRule": r[12], "note": r[13] or "",
     }
     for r in rows_of("超低绑定")
 ]
 
-# 功放选型
+# 功放选型：r[2]等级；r[12]适用配置（通用/商用套装）、r[13]数量规则（自动试算/手动填写）
 data["amplifiers"] = [
     {
-        "model": r[1], "channels": r[2],
-        "ohm16": r[3], "ohm8": r[4], "ohm4": r[5], "ohm2": r[6],
-        "bridge16": r[7], "bridge8": r[8], "bridge4": r[9], "note": r[10] or "",
+        "model": clean(r[1]), "level": clean(r[2]) or "", "channels": r[3],
+        "ohm16": r[4], "ohm8": r[5], "ohm4": r[6], "ohm2": r[7],
+        "bridge16": r[8], "bridge8": r[9], "bridge4": r[10], "note": r[11] or "",
+        "scope": r[12] or "通用", "qtyMode": r[13] or "自动试算",
     }
     for r in rows_of("功放选型")
 ]

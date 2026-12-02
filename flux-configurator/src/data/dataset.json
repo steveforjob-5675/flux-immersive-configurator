@@ -2,61 +2,125 @@
   "scenes": [
     {
       "id": "SCENE-PROSCENIUM",
-      "name": "镜框式舞台",
+      "name": "演出市场（镜框式舞台）",
       "note": ""
     },
     {
       "id": "SCENE-OPEN",
-      "name": "开放式舞台",
+      "name": "演出市场（开放式舞台）",
+      "note": ""
+    },
+    {
+      "id": "SCENE-COMMERCIAL",
+      "name": "商用场景",
       "note": ""
     }
   ],
   "speakers": [
     {
-      "scene": "镜框式舞台",
-      "model": "JBL VRX32-LA",
+      "scene": "演出市场（镜框式舞台）",
+      "model": "JBL VRX932-LA",
+      "level": "旗舰套装",
+      "desc": "主扩全频线阵列扬声器",
       "minQty": "15 只起",
       "drive": "无源",
       "powerW": 1200,
       "maxSpl": 133,
       "impedance": 8,
-      "note": "参考值待核实"
+      "note": ""
     },
     {
-      "scene": "镜框式舞台",
+      "scene": "演出市场（镜框式舞台）",
+      "model": "JBL VRX932-LAP",
+      "level": "旗舰（有源）套装",
+      "desc": "主扩有源全频线阵列扬声器",
+      "minQty": "15 只起",
+      "drive": "有源",
+      "powerW": 2000,
+      "maxSpl": 139,
+      "impedance": "不适用",
+      "note": ""
+    },
+    {
+      "scene": "演出市场（镜框式舞台）",
       "model": "JBL PRX935",
+      "level": "专业套装",
+      "desc": "主扩三分频有源扬声器",
       "minQty": "5 只起",
       "drive": "有源",
       "powerW": 2000,
       "maxSpl": 139,
       "impedance": "不适用",
-      "note": "参考值待核实"
+      "note": ""
     },
     {
-      "scene": "开放式舞台",
-      "model": "JBL PRX-912",
+      "scene": "演出市场（开放式舞台）",
+      "model": "JBL PRX912",
+      "level": "旗舰套装",
+      "desc": "主扩全频有源扬声器",
       "minQty": "18 只起",
       "drive": "有源",
       "powerW": 1500,
       "maxSpl": 136,
       "impedance": "不适用",
-      "note": "参考值待核实"
+      "note": ""
     },
     {
-      "scene": "开放式舞台",
+      "scene": "演出市场（开放式舞台）",
       "model": "JBL EON712",
+      "level": "专业套装",
+      "desc": "主扩全频有源扬声器",
       "minQty": "9 只起",
       "drive": "有源",
       "powerW": 1300,
       "maxSpl": 127,
       "impedance": "不适用",
-      "note": "型号已统一为 EON712；参数待核实"
+      "note": ""
+    },
+    {
+      "scene": "演出市场（开放式舞台）",
+      "model": "JBL COL800",
+      "level": "商用套装",
+      "desc": "全频柱形扬声器",
+      "minQty": "？ 只起",
+      "drive": "无源",
+      "powerW": 600,
+      "maxSpl": 128,
+      "impedance": 8,
+      "note": ""
+    },
+    {
+      "scene": "商用场景",
+      "model": "JBL CBT50",
+      "level": "旗舰套装",
+      "desc": "全频柱形扬声器",
+      "minQty": "？ 只起",
+      "drive": "无源",
+      "powerW": 600,
+      "maxSpl": 128,
+      "impedance": 8,
+      "note": ""
+    },
+    {
+      "scene": "商用场景",
+      "model": "JBL COL800",
+      "level": "专业套装",
+      "desc": "全频柱形扬声器",
+      "minQty": "？ 只起",
+      "drive": "无源",
+      "powerW": 600,
+      "maxSpl": 128,
+      "impedance": 8,
+      "note": ""
     }
   ],
   "subs": [
     {
-      "fullRange": "JBL VRX32-LA",
+      "fullRange": "JBL VRX932-LA",
       "model": "JBL VRX918S",
+      "level": "旗舰套装",
+      "kind": "超低",
+      "desc": "主扩超低频线阵列扬声器",
       "bind": "强制绑定",
       "drive": "无源",
       "powerW": 800,
@@ -64,11 +128,29 @@
       "impedance": 8,
       "recommendQty": "5 只",
       "qtyRule": "可随意填写",
-      "note": "镜框式舞台；参考值待核实"
+      "note": ""
+    },
+    {
+      "fullRange": "JBL VRX932-LAP",
+      "model": "JBL VRX918SP",
+      "level": "旗舰（有源）套装",
+      "kind": "超低",
+      "desc": "主扩有源超低频阵列扬声器",
+      "bind": "强制绑定",
+      "drive": "有源",
+      "powerW": 1000,
+      "maxSpl": 133,
+      "impedance": "不适用",
+      "recommendQty": "5 只",
+      "qtyRule": "可随意填写",
+      "note": ""
     },
     {
       "fullRange": "JBL PRX935",
       "model": "JBL PRX918XLF",
+      "level": "专业套装J",
+      "kind": "超低",
+      "desc": "主扩超低频有源扬声器",
       "bind": "强制绑定",
       "drive": "有源",
       "powerW": 2000,
@@ -76,11 +158,14 @@
       "impedance": "不适用",
       "recommendQty": "4 只",
       "qtyRule": "可随意填写",
-      "note": "镜框式场景推荐 4 只；参数参考值待核实"
+      "note": ""
     },
     {
-      "fullRange": "JBL PRX-912",
+      "fullRange": "JBL PRX912",
       "model": "JBL PRX918XLF",
+      "level": "旗舰套装",
+      "kind": "超低",
+      "desc": "主扩超低频有源扬声器",
       "bind": "强制绑定",
       "drive": "有源",
       "powerW": 2000,
@@ -88,11 +173,14 @@
       "impedance": "不适用",
       "recommendQty": "6 只",
       "qtyRule": "可随意填写",
-      "note": "开放式场景推荐 6 只；参数参考值待核实"
+      "note": ""
     },
     {
       "fullRange": "JBL EON712",
       "model": "JBL EON718S",
+      "level": "专业套装",
+      "kind": "超低",
+      "desc": "主扩超低频有源扬声器",
       "bind": "强制绑定",
       "drive": "有源",
       "powerW": 1500,
@@ -100,12 +188,58 @@
       "impedance": "不适用",
       "recommendQty": "2 只",
       "qtyRule": "可随意填写",
-      "note": "参考值待核实"
+      "note": ""
+    },
+    {
+      "fullRange": "JBL COL800",
+      "model": "JBL Control 400",
+      "level": "商用套装",
+      "kind": "吸顶",
+      "desc": "主扩同轴吸顶扬声器",
+      "bind": "强制绑定",
+      "drive": "无源",
+      "powerW": 100,
+      "maxSpl": 120,
+      "impedance": 8,
+      "recommendQty": "待定",
+      "qtyRule": "可随意填写",
+      "note": ""
+    },
+    {
+      "fullRange": "JBL CBT50",
+      "model": "JBL Control 400",
+      "level": "旗舰套装",
+      "kind": "吸顶",
+      "desc": "主扩同轴吸顶扬声器",
+      "bind": "强制绑定",
+      "drive": "无源",
+      "powerW": 100,
+      "maxSpl": 120,
+      "impedance": 8,
+      "recommendQty": "待定",
+      "qtyRule": "可随意填写",
+      "note": ""
+    },
+    {
+      "fullRange": "JBL COL800",
+      "model": "JBL 8128",
+      "level": "专业套装",
+      "kind": "吸顶",
+      "desc": "主扩同轴吸顶扬声器",
+      "bind": "强制绑定",
+      "drive": "无源",
+      "powerW": 60,
+      "maxSpl": 118,
+      "impedance": 8,
+      "recommendQty": "待定",
+      "qtyRule": "可随意填写",
+      "note": ""
     }
   ],
   "amplifiers": [
     {
-      "model": "JBL DSI LA4-D",
+      "model": "JBL DSi LA4-D",
+      "level": "专业",
       "channels": 4,
       "ohm16": null,
       "ohm8": 1300,
@@ -114,10 +248,13 @@
       "bridge16": null,
       "bridge8": 4000,
       "bridge4": 2300,
-      "note": "16Ω 参数未提供"
+      "note": "",
+      "scope": "通用",
+      "qtyMode": "自动试算"
     },
     {
       "model": "Crown DCi 4|1250DA",
+      "level": "旗舰",
       "channels": 4,
       "ohm16": 625,
       "ohm8": 1250,
@@ -126,7 +263,24 @@
       "bridge16": 2500,
       "bridge8": 2500,
       "bridge4": 2500,
-      "note": ""
+      "note": "",
+      "scope": "通用",
+      "qtyMode": "自动试算"
+    },
+    {
+      "model": "Crown ComTech-D",
+      "level": "商用",
+      "channels": 4,
+      "ohm16": 625,
+      "ohm8": 1250,
+      "ohm4": 1250,
+      "ohm2": 1250,
+      "bridge16": 2500,
+      "bridge8": 2500,
+      "bridge4": 2500,
+      "note": "",
+      "scope": "商用套装",
+      "qtyMode": "手动填写"
     }
   ],
   "routing": [
@@ -158,9 +312,9 @@
       "plan": "方案一：音频处理器套装",
       "product": "Analog Output Card",
       "desc": "数字音频输出卡",
-      "qtyRule": "由扬声器数量决定，每张 4 通道接 4 只",
+      "qtyRule": "演出市场由扬声器数量自动计算，每张 4 通道接 4 只；商用市场手动填写",
       "constraint": "输出卡 + 输入卡 ≤ 4 张；输入卡固定 1 张 → 输出卡最多 3 张（12 通道）",
-      "note": "数量按全频+超低合计（已确认）",
+      "note": "演出市场按全频 + 超低/吸顶合计自动计算；商用市场不做自动计算",
       "brand": "BSS",
       "model": "Analog Output Card",
       "brandConfirmed": true,
@@ -170,9 +324,9 @@
       "plan": "方案一：音频处理器套装",
       "product": "BOB2",
       "desc": "数字音频扩展接口",
-      "qtyRule": "输出卡通道不足时选配，单台 8 通道输出",
+      "qtyRule": "演出市场输出卡通道不足时自动选配，单台 8 通道输出；商用市场手动填写",
       "constraint": "无数量限制",
-      "note": "仅当输出卡通道总数无法满足扬声器数量时选配",
+      "note": "商用市场不做自动计算，数量由用户手动填写",
       "brand": "BSS",
       "model": "BOB2",
       "brandConfirmed": true,
@@ -183,8 +337,8 @@
       "product": "SoundCraft Impact",
       "desc": "数字调音台",
       "qtyRule": "1 台",
-      "constraint": "提供 16 个模拟通道输出；若扬声器总数量 > 16（含超低），则本套装不可选",
-      "note": "口径已确认",
+      "constraint": "仅商用配置（商用场景 或 全频含 COL800）两套装恒可选；其余情况扬声器总数（含超低/吸顶）> 16 时方案二不可选（16 通道上限）",
+      "note": "商用市场所有设备数量手动填写；2026-12-01 第三轮修订",
       "brand": "SoundCraft",
       "model": "Impact",
       "brandConfirmed": true,
@@ -207,7 +361,7 @@
       "product": "Core 128/256",
       "desc": "核心处理器",
       "qty": "1 台",
-      "note": "128 / 256 为两种规格，请确认如何选",
+      "note": "",
       "brand": "FLUX",
       "model": "Core 128/256",
       "brandConfirmed": true
@@ -217,7 +371,7 @@
       "product": "SPAT Revolution Ultimate",
       "desc": "沉浸声创作软件",
       "qty": "1 套",
-      "note": "描述为行业通用叫法，请校对",
+      "note": "",
       "brand": "FLUX",
       "model": "SPAT Revolution Ultimate",
       "brandConfirmed": true
@@ -247,41 +401,51 @@
     {
       "id": "R01",
       "step": "① 场景",
-      "name": "两种基础场景",
+      "name": "三种基础场景",
       "type": "硬约束",
       "condition": "用户选择场景",
-      "result": "仅镜框式舞台 / 开放式舞台可选",
-      "status": "已确认",
-      "note": ""
+      "result": "仅演出市场（镜框式舞台）/ 演出市场（开放式舞台）/ 商用场景可选",
+      "status": "待确认",
+      "note": "场景改名 + 新增商用场景"
     },
     {
       "id": "R02",
       "step": "② 全频",
       "name": "场景匹配全频型号",
       "type": "硬约束",
-      "condition": "场景 = 镜框式舞台",
-      "result": "可选 VRX32-LA（≥15）、PRX935（≥5）",
-      "status": "已确认",
-      "note": ""
+      "condition": "场景 = 演出市场（镜框式舞台）",
+      "result": "可选 VRX932-LA（≥15）、VRX932-LAP（≥15）、PRX935（≥5）",
+      "status": "待确认",
+      "note": "VRX32-LA 改为 VRX932-LA；新增有源版"
     },
     {
       "id": "R03",
       "step": "② 全频",
       "name": "场景匹配全频型号",
       "type": "硬约束",
-      "condition": "场景 = 开放式舞台",
-      "result": "可选 PRX-912（≥18）、EON712（≥9）",
-      "status": "已确认",
-      "note": ""
+      "condition": "场景 = 演出市场（开放式舞台）",
+      "result": "可选 PRX912（≥18）、EON712（≥9）、COL800（数量待定）",
+      "status": "待确认",
+      "note": "PRX-912 改为 PRX912；新增 COL800"
+    },
+    {
+      "id": "R19",
+      "step": "② 全频",
+      "name": "商用场景全频",
+      "type": "硬约束",
+      "condition": "场景 = 商用场景",
+      "result": "可选 CBT50（数量待定）、COL800（数量待定）",
+      "status": "待确认",
+      "note": "本次新增"
     },
     {
       "id": "R04",
       "step": "③ 超低",
       "name": "超低强制绑定",
       "type": "硬约束",
-      "condition": "已选全频 = VRX32-LA",
-      "result": "超低唯一为 VRX918S",
-      "status": "已确认",
+      "condition": "已选全频 = 旗舰套装JBL VRX932-LA",
+      "result": "超低唯一为 JBL VRX918S",
+      "status": "待确认",
       "note": ""
     },
     {
@@ -289,19 +453,19 @@
       "step": "③ 超低",
       "name": "超低强制绑定",
       "type": "硬约束",
-      "condition": "已选全频 = PRX935",
-      "result": "超低唯一为 PRX918XLF",
-      "status": "已确认",
-      "note": ""
+      "condition": "已选全频 = 旗舰（有源）套装 JBL VRX932-LAP",
+      "result": "超低唯一为 JBL VRX918SP",
+      "status": "待确认",
+      "note": "本次新增"
     },
     {
       "id": "R06",
       "step": "③ 超低",
       "name": "超低强制绑定",
       "type": "硬约束",
-      "condition": "已选全频 = PRX-912",
-      "result": "超低唯一为 PRX918XLF",
-      "status": "已确认",
+      "condition": "已选全频 = 专业套装JBL PRX935",
+      "result": "超低唯一为 JBL PRX918XLF",
+      "status": "待确认",
       "note": ""
     },
     {
@@ -309,9 +473,9 @@
       "step": "③ 超低",
       "name": "超低强制绑定",
       "type": "硬约束",
-      "condition": "已选全频 = EON712",
-      "result": "超低唯一为 EON718S",
-      "status": "已确认",
+      "condition": "已选全频 = 旗舰套装JBL PRX912",
+      "result": "超低唯一为 JBL PRX918XLF",
+      "status": "待确认",
       "note": ""
     },
     {
@@ -320,29 +484,99 @@
       "name": "超低数量规则",
       "type": "软提示",
       "condition": "选定超低型号",
-      "result": "数量客户自填，默认推荐值（VRX918S 5 / PRX918XLF：镜框式 4、开放式 6 / EON718S 2）",
-      "status": "已确认",
-      "note": "未绑定的超低型号行已删除"
+      "result": "数量客户自填，默认推荐值（VRX918S 5 / PRX918XLF：镜框式 4、开放式 6 / EON718S 2 / 新增项待定）",
+      "status": "待确认",
+      "note": ""
+    },
+    {
+      "id": "R20",
+      "step": "③ 吸顶",
+      "name": "吸顶强制绑定",
+      "type": "硬约束",
+      "condition": "已选全频 = 商用套装JBL COL800",
+      "result": "吸顶唯一为 JBL Control 400",
+      "status": "待确认",
+      "note": "本次新增；绑定吸顶而非超低"
+    },
+    {
+      "id": "R21",
+      "step": "③ 吸顶",
+      "name": "吸顶强制绑定",
+      "type": "硬约束",
+      "condition": "已选全频 = 旗舰套装JBL CBT50",
+      "result": "吸顶唯一为 JBL Control 400",
+      "status": "待确认",
+      "note": "本次新增；绑定吸顶而非超低"
+    },
+    {
+      "id": "R22",
+      "step": "③ 吸顶",
+      "name": "吸顶强制绑定",
+      "type": "硬约束",
+      "condition": "已选全频 = 专业套装JBL COL800",
+      "result": "吸顶唯一为 JBL 8128",
+      "status": "待确认",
+      "note": "本次新增；绑定吸顶而非超低"
+    },
+    {
+      "id": "R23",
+      "step": "③ 吸顶",
+      "name": "吸顶显示口径",
+      "type": "硬约束",
+      "condition": "场景 = 商用场景 或 已选全频含 COL800",
+      "result": "步骤③标题与清单分类由「超低」改为「吸顶」",
+      "status": "待确认",
+      "note": "本次新增；需网页显示配合"
     },
     {
       "id": "R09",
       "step": "④ 功放",
       "name": "有源跳过功放",
       "type": "流程跳转",
-      "condition": "全频 + 超低均为有源",
+      "condition": "全频 + 绑定扬声器均为有源 且 非商用配置",
       "result": "跳过步骤④",
-      "status": "已确认",
-      "note": ""
+      "status": "待确认",
+      "note": "商用配置按 R26 显示，不受本条限制"
     },
     {
       "id": "R10",
       "step": "④ 功放",
       "name": "无源选功放",
       "type": "硬约束",
-      "condition": "配置含无源扬声器",
-      "result": "调用「功放计算」表，可选结论为「可选」的功放",
-      "status": "已确认",
-      "note": "两款功放由公式自动判断"
+      "condition": "配置含无源扬声器 且 非商用配置",
+      "result": "调用「功放计算」表，自动试算可选功放与台数",
+      "status": "待确认",
+      "note": "商用配置见 R24/R25"
+    },
+    {
+      "id": "R24",
+      "step": "④ 功放",
+      "name": "商用功放固定绑定",
+      "type": "硬约束",
+      "condition": "场景 = 商用场景 或 已选全频含 COL800",
+      "result": "功放唯一绑定 Crown ComTech-D（商用套装），数量由用户手动填写，不做功率 / 台数自动试算",
+      "status": "待确认",
+      "note": "2026-12-01 用户确认；本轮新增"
+    },
+    {
+      "id": "R25",
+      "step": "③④⑤⑥ 数量",
+      "name": "商用市场全部手填",
+      "type": "硬约束",
+      "condition": "商用配置，无论所选全频为旗舰套装或专业套装",
+      "result": "所有设备（全频 / 吸顶 / 功放 / 路由 / 引擎）数量均由用户手动填写或添加，不做自动计算；取消功放台数试算、输出卡 / BOB2 自动数量",
+      "status": "待确认",
+      "note": "2026-12-01 用户确认；演出市场维持原自动口径，见待确认清单第 8 项"
+    },
+    {
+      "id": "R26",
+      "step": "④⑤ 流程",
+      "name": "商用配置步骤显示",
+      "type": "流程跳转",
+      "condition": "场景 = 商用场景 或 已选全频含 COL800",
+      "result": "步骤④功放与步骤⑤路由均显示，不再按有源 / 无源互斥跳过",
+      "status": "待确认",
+      "note": "★ 与既有 R09/R11 互斥跳转口径冲突，需用户确认"
     },
     {
       "id": "R17",
@@ -352,7 +586,7 @@
       "condition": "单通道与桥接的功率均满足需求",
       "result": "自动选单通道（台数少一半、成本低、接线简单）",
       "status": "已确认",
-      "note": "V4 新增；用户确认口径"
+      "note": "用户确认口径"
     },
     {
       "id": "R18",
@@ -362,17 +596,17 @@
       "condition": "扬声器阻抗 = 2Ω",
       "result": "桥接判为禁止，仅可用单通道模式",
       "status": "已确认",
-      "note": "V4 新增；避免每通道 1Ω 负载"
+      "note": "避免每通道 1Ω 负载"
     },
     {
       "id": "R11",
       "step": "⑤ 路由",
       "name": "有源触发信号路由",
       "type": "流程跳转",
-      "condition": "配置含 ≥1 只有源扬声器",
+      "condition": "配置含 ≥1 只有源扬声器 且 非商用配置",
       "result": "进入方案一 / 方案二选择",
-      "status": "已确认",
-      "note": ""
+      "status": "待确认",
+      "note": "商用配置按 R26 显示，不受本条限制"
     },
     {
       "id": "R12",
@@ -389,30 +623,30 @@
       "step": "⑤ 方案一",
       "name": "输出卡数量",
       "type": "硬约束",
-      "condition": "选择方案一",
+      "condition": "选择方案一 且 为演出市场",
       "result": "每张 4 通道接 4 只；输出卡 + 输入卡 ≤ 4 张（输出卡 ≤ 3）",
-      "status": "已确认",
-      "note": "数量按全频+超低合计"
+      "status": "待确认",
+      "note": "按全频 + 超低/吸顶合计自动算；商用市场按 R25 手填"
     },
     {
       "id": "R14",
       "step": "⑤ 方案一",
       "name": "BOB2 补充",
       "type": "软提示",
-      "condition": "输出卡通道数 < 扬声器数量",
-      "result": "选配 BOB2，每台 8 通道，无数量限制",
-      "status": "已确认",
-      "note": ""
+      "condition": "演出市场，输出卡通道数 < 扬声器数量",
+      "result": "自动选配 BOB2，每台 8 通道，无数量限制",
+      "status": "待确认",
+      "note": "商用市场按 R25 手填，不做自动计算"
     },
     {
       "id": "R15",
-      "step": "⑤ 方案二",
-      "name": "调音台通道限制",
+      "step": "⑤ 路由",
+      "name": "方案二通道限制与商用豁免",
       "type": "硬约束",
-      "condition": "扬声器总数量（含超低）> 16",
-      "result": "方案二不可选（隐藏）",
+      "condition": "用户进入步骤⑤",
+      "result": "商用配置（商用场景 或 全频含 COL800）：方案一 / 方案二恒可选；其余情况：扬声器总数（含超低/吸顶）> 16 时方案二不可选，仅方案一可选",
       "status": "已确认",
-      "note": ""
+      "note": "2026-12-01 用户第三轮修订；原「所有场景恒可选」口径作废"
     },
     {
       "id": "R16",
@@ -421,8 +655,8 @@
       "type": "硬约束",
       "condition": "用户选择套装",
       "result": "旗舰硬件版 / 旗舰软件版 / 专业套装（互斥）",
-      "status": "已确认",
-      "note": ""
+      "status": "待确认",
+      "note": "演出市场数量固定；商用市场按 R25 手填（见待确认清单第 7 项）"
     }
   ]
 }

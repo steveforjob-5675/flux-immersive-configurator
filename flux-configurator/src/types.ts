@@ -7,6 +7,8 @@ export interface Scene {
 export interface Speaker {
   scene: string
   model: string
+  level: string
+  desc: string
   minQty: string
   drive: '有源' | '无源'
   powerW: number
@@ -18,6 +20,9 @@ export interface Speaker {
 export interface Sub {
   fullRange: string
   model: string
+  level: string
+  kind: '超低' | '吸顶'
+  desc: string
   bind: string
   drive: '有源' | '无源'
   powerW: number
@@ -30,6 +35,7 @@ export interface Sub {
 
 export interface Amplifier {
   model: string
+  level: string
   channels: number
   ohm16: number | null
   ohm8: number
@@ -39,6 +45,8 @@ export interface Amplifier {
   bridge8: number
   bridge4: number
   note: string
+  scope: '通用' | '商用套装'
+  qtyMode: '自动试算' | '手动填写'
 }
 
 export interface RoutingItem {

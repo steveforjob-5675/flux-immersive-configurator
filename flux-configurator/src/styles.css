@@ -1,17 +1,21 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
+/* 配色规范（长期约束）：
+   白色文字 #fff 只允许出现在对比度 >= 4.5:1 的深色底上（navy / blue / accent / ok）。
+   任何白色或浅色背景一律使用深色文字；禁止用白色、浅灰或半透明白字充当正文/占位文字。
+   所有正文与辅助文字对当前底色需达到 WCAG AA 4.5:1（大字号 3:1）。 */
 :root {
   --navy: #0b2a4a;
   --navy-2: #123b63;
   --blue: #1e5aa8;
-  --accent: #2f80ed;
+  --accent: #1f68c5;
   --bg: #f4f7fb;
   --card: #ffffff;
   --line: #dbe3ee;
   --text: #1a2733;
-  --muted: #6b7c90;
-  --ok: #0f8a5f;
+  --muted: #5a6b80;
+  --ok: #0a7450;
   --bad: #c0392b;
-  --warn: #b8860b;
+  --warn: #8a6200;
 }
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
 .app { min-height: 100vh; }
@@ -20,8 +24,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 .brand { display: flex; align-items: center; gap: 14px; }
 .brand-mark { font-size: 22px; font-weight: 800; letter-spacing: 2px; background: #fff; color: var(--navy); padding: 8px 12px; border-radius: 8px; }
 .brand h1 { font-size: 19px; font-weight: 600; }
-.brand p { font-size: 12px; opacity: .75; }
-.badge { font-size: 12px; border: 1px solid rgba(255,255,255,.4); padding: 5px 12px; border-radius: 20px; }
 
 .progress-strip { background: var(--card); border-bottom: 1px solid var(--line); padding: 12px 32px 11px; }
 .progress-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
@@ -34,7 +36,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 .stepper-item { flex: 1; min-width: 96px; background: none; border: none; border-bottom: 3px solid transparent; padding: 14px 6px; font-size: 13px; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 7px; cursor: default; white-space: nowrap; }
 .stepper-item.complete { cursor: pointer; color: var(--blue); }
 .stepper-item.current { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
-.stepper-item.skipped { opacity: .75; }
+.stepper-item.skipped { color: var(--muted); }
 .stepper-item small { font-size: 10px; color: var(--muted); }
 .stepper-dot { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
 .stepper-item.complete .stepper-dot { background: var(--blue); color: #fff; border-color: var(--blue); }
@@ -44,8 +46,9 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 .main-col { display: flex; flex-direction: column; gap: 14px; }
 
 .step-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.step-card.active { border-color: var(--accent); box-shadow: 0 2px 12px rgba(47,128,237,.1); }
-.step-card.done { opacity: .92; }
+.step-card.active { border-color: var(--accent); box-shadow: 0 2px 12px rgba(31,104,197,.1); }
+/* 已完成态不用半透明弱化：opacity 会把文字与背景一起变淡，导致对比度不足 */
+.step-card.done { border-color: #c8dbf2; }
 .step-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: #fafbfd; border-bottom: 1px solid var(--line); }
 .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; }
 .step-num.checked { background: var(--ok); }
@@ -58,15 +61,43 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 .select-card { text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 14px; cursor: pointer; transition: .15s; font-family: inherit; }
 .select-card:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
 .select-card.selected { border-color: var(--accent); background: #f0f6ff; box-shadow: inset 0 0 0 1px var(--accent); }
-.select-card.disabled { opacity: .55; cursor: not-allowed; background: #fafafa; }
+/* 禁用态用浅底深字，不用 opacity 把整块（含文字）一起淡化 */
+.select-card.disabled { cursor: not-allowed; background: #fafafa; color: #526477; border-color: var(--line); }
 .select-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .select-card-title { font-size: 14px; font-weight: 600; }
-.select-check { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; flex-shrink: 0; }
-.select-check.on { background: var(--accent); border-color: var(--accent); }
+.select-card-flags { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+/* 未选中时圆圈落在白色卡片上，文字色必须透明；白字只在选中后的深蓝底出现 */
+.select-check { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; flex-shrink: 0; }
+.select-check.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .select-card-sub { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+/* 等级徽章：浅金属底 + 深色字 + 同色描边，文字对比度 >= 6:1（白字规范不适用） */
+.tier-badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 5px; border: 1px solid; line-height: 1.3; white-space: nowrap; }
+.tier-gold { background: #fbf1d8; color: #6b4e00; border-color: #c79a2e; }
+.tier-silver { background: #e9eef4; color: #334155; border-color: #94a3b8; }
+.tier-copper { background: #f7e7da; color: #7a3e12; border-color: #c9824e; }
+.amp-head-flags { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+/* 沉浸声核心引擎：整卡金属色，不带徽章；选中态叠加蓝框不破坏金属色识别 */
+.select-card.metal-gold { background: #fdf7e8; border-color: #c79a2e; border-top: 3px solid #c79a2e; }
+.select-card.metal-silver { background: #f2f5f9; border-color: #94a3b8; border-top: 3px solid #94a3b8; }
+.select-card.metal-gold:hover:not(:disabled), .select-card.metal-silver:hover:not(:disabled) { border-left-color: var(--accent); border-right-color: var(--accent); border-bottom-color: var(--accent); }
+.select-card.metal-gold.selected { background: #fbf0cf; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.select-card.metal-silver.selected { background: #e9eef4; box-shadow: inset 0 0 0 1.5px var(--accent); }
 .select-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
 .tag { font-size: 11px; background: #eef3fa; color: var(--navy-2); padding: 3px 7px; border-radius: 4px; }
 .select-disabled-reason { font-size: 11px; color: var(--bad); margin-top: 8px; }
+
+/* ===== 应用场景卡片（方案一：图片置顶，图片/文案见 config/sceneCards.ts） ===== */
+.card-grid.scene-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.select-card.scene-card { display: flex; flex-direction: column; gap: 11px; padding: 12px; }
+.card-media { height: 158px; background: #f5f7fa; border: 1px solid #e5ebf3; border-radius: 7px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.card-media img { width: 100%; height: 100%; object-fit: contain; }
+.media-cap { position: absolute; left: 8px; bottom: 8px; font-size: 10px; color: #33465e; background: rgba(255,255,255,.92); border: 1px solid #d7e0ec; border-radius: 4px; padding: 2px 6px; }
+.scene-card .card-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.scene-card .select-card-sub { margin-top: 0; }
+.scene-card .select-tags { margin-top: 3px; }
+.scene-card .select-card-title { line-height: 1.35; }
 
 .qty-row { margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #f7f9fc; padding: 12px 14px; border-radius: 8px; }
 .qty-row label { font-size: 13px; font-weight: 500; }
@@ -76,7 +107,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 .qty-stepper { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
 .qty-stepper button { width: 36px; height: 36px; border: none; background: #f4f7fb; color: var(--navy); font-size: 20px; line-height: 1; cursor: pointer; font-family: inherit; }
 .qty-stepper button:hover:not(:disabled) { background: #e6eef9; }
-.qty-stepper button:disabled { opacity: .4; cursor: not-allowed; }
+.qty-stepper button:disabled { color: #5f7085; background: #eef2f8; cursor: not-allowed; }
 .qty-stepper input { width: 58px; height: 36px; border: none; border-left: 1px solid var(--line); border-right: 1px solid var(--line); text-align: center; font-size: 16px; font-weight: 600; color: var(--navy); background: #fff; -moz-appearance: textfield; }
 .qty-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .qty-stepper .qty-stepper-recommend { width: auto; height: 36px; padding: 0 12px; border: none; border-left: 1px solid var(--line); background: #fff; font-size: 12px; color: var(--accent); white-space: nowrap; }
@@ -92,11 +123,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 .amp-card { text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 14px; cursor: pointer; font-family: inherit; }
 .amp-card:hover:not(:disabled) { border-color: var(--accent); }
 .amp-card.selected { border-color: var(--accent); background: #f0f6ff; }
-.amp-card.disabled { opacity: .6; cursor: not-allowed; background: #fafafa; }
+.amp-card.disabled { cursor: not-allowed; background: #fafafa; color: #526477; }
 .amp-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .amp-card-head strong { font-size: 14px; }
 .mode-pill { font-size: 11px; padding: 3px 9px; border-radius: 20px; }
-.mode-pill.bridge { background: #fff0e0; color: #b26a00; }
+.mode-pill.bridge { background: #fff0e0; color: #8a5200; }
 .mode-pill.single { background: #e6f5ee; color: var(--ok); }
 .mode-pill.none { background: #fbe9e7; color: var(--bad); }
 .amp-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -109,7 +140,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 .amp-margin-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
 .amp-margin-top b { font-size: 14px; font-weight: 700; }
 .amp-margin-top b.ample, .margin-fill.ample { color: var(--ok); }
-.amp-margin-top b.fair, .margin-fill.fair { color: #c88719; }
+.amp-margin-top b.fair, .margin-fill.fair { color: #96620a; }
 .amp-margin-top b.tight, .margin-fill.tight { color: var(--bad); }
 .margin-track { height: 7px; background: #e8eef6; border-radius: 4px; overflow: hidden; }
 .margin-fill { height: 100%; border-radius: 4px; background: var(--ok); }
@@ -158,6 +189,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 .summary-value { font-size: 13px; font-weight: 500; }
 .summary-total { font-size: 12px; color: var(--muted); margin: 12px 0; }
 .export-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; background: var(--navy); color: #fff; font-size: 13px; cursor: pointer; }
+.export-btn:hover:not(:disabled) { background: var(--navy-2); }
+/* 禁用/导出中用浅底深字，不用 opacity 整体淡化（对比度规范） */
 .export-btn:disabled { background: #c8d2df; color: #405266; cursor: not-allowed; }
 
 /* ============================================================
@@ -182,8 +215,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
   .brand { gap: 10px; }
   .brand-mark { font-size: 18px; padding: 6px 9px; }
   .brand h1 { font-size: 16px; }
-  .brand p { font-size: 11px; }
-  .badge { font-size: 10px; padding: 4px 8px; }
 
   /* 进度条 */
   .progress-strip { padding: 11px 14px 10px; }
@@ -211,7 +242,10 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 
   /* 选择卡片：单列铺满 */
   .card-grid { grid-template-columns: 1fr; gap: 9px; }
+  .card-grid.scene-grid { grid-template-columns: 1fr; gap: 10px; }
+  .card-media { height: 190px; }
   .select-card { padding: 13px; }
+  .select-card.scene-card { padding: 12px; }
   .select-card-title { font-size: 14px; }
   .select-tags { gap: 5px; }
 

@@ -1,5 +1,5 @@
 import type {
-  Dataset, Speaker, Sub, Amplifier, AmpModeResult, AmpConclusion, EngineItem,
+  Dataset, Scene, Speaker, Sub, Amplifier, AmpModeResult, AmpConclusion, EngineItem,
 } from '../types'
 
 const parseQty = (text: string): number => {
@@ -7,14 +7,46 @@ const parseQty = (text: string): number => {
   return m ? parseInt(m[0], 10) : 0
 }
 
+/**
+ * 商用配置判定（R23 / R24 / R25 / R26 共用口径）
+ * 条件：场景 = 商用场景，或已选全频型号含 COL800。
+ * 一旦成立，步骤③改称「吸顶」、功放固定绑定、所有数量手填、④⑤ 不互斥跳过。
+ */
+export function isCommercialConfig(scene: Scene | null, speakerModel: string | null): boolean {
+  return scene?.id === 'SCENE-COMMERCIAL'
+    || scene?.name === '商用场景'
+    || !!speakerModel?.includes('COL800')
+}
+
+/** 商用配置固定绑定的功放（scope = 商用套装）：数量手填，不做自动试算 */
+export function commercialAmplifier(data: Dataset): Amplifier | null {
+  return data.amplifiers.find((a) => a.scope === '商用套装') ?? null
+}
+
+/** 演出市场参与自动试算的功放（排除商用套装） */
+export function generalAmplifiers(data: Dataset): Amplifier[] {
+  return data.amplifiers.filter((a) => a.scope !== '商用套装')
+}
+
 export function availableSpeakers(data: Dataset, sceneName: string | null): Speaker[] {
   if (!sceneName) return []
   return data.speakers.filter((s) => s.scene === sceneName)
 }
 
-export function boundSub(data: Dataset, fullRangeModel: string | null): Sub | null {
+/**
+ * 按全频型号找强制绑定的超低 / 吸顶。
+ * V5 新增「等级」列后，同名型号可对应不同等级与不同绑定（如 COL800 商用套装→Control 400、
+ * 专业套装→8128），因此优先按「型号 + 等级」精确匹配，找不到再回退到仅按型号（兼容旧数据）。
+ */
+export function boundSub(data: Dataset, fullRangeModel: string | null, fullRangeLevel?: string): Sub | null {
   if (!fullRangeModel) return null
-  return data.subs.find((s) => s.fullRange === fullRangeModel) ?? null
+  const candidates = data.subs.filter((s) => s.fullRange === fullRangeModel)
+  if (!candidates.length) return null
+  if (fullRangeLevel) {
+    const exact = candidates.find((s) => s.level === fullRangeLevel)
+    if (exact) return exact
+  }
+  return candidates[0]
 }
 
 export function recommendSubQty(sub: Sub): number {
@@ -107,7 +139,13 @@ export interface RoutingPlan {
   reason: string
 }
 
-export function routePlans(data: Dataset, speakerCount: number): RoutingPlan[] {
+/**
+ * R15（2026-12-01 第三轮修订，已确认）：
+ * - 商用配置（商用场景 或 全频含 COL800）：方案一 / 方案二恒可选，豁免 16 只上限；
+ * - 其余情况：方案二沿用 16 通道上限，扬声器总数（含超低 / 吸顶）> 16 时不可选。
+ * 原「所有场景恒可选」口径已作废。
+ */
+export function routePlans(data: Dataset, speakerCount: number, commercial = false): RoutingPlan[] {
   const grouped = new Map<string, RoutingPlan>()
   for (const item of data.routing) {
     if (!grouped.has(item.plan)) {
@@ -125,14 +163,21 @@ export function routePlans(data: Dataset, speakerCount: number): RoutingPlan[] {
   const plans = Array.from(grouped.values())
   for (const plan of plans) {
     if (plan.plan.includes('方案二')) {
-      const ok = speakerCount <= 16
-      plan.available = ok
-      plan.reason = ok
-        ? `扬声器总数 ${speakerCount} ≤ 16，可选`
-        : `扬声器总数 ${speakerCount} > 16，超出 16 通道上限，不可选`
+      if (commercial) {
+        plan.available = true
+        plan.reason = `商用配置：两个路由套装均可选，豁免 16 只上限（当前扬声器 ${speakerCount} 只）`
+      } else {
+        const ok = speakerCount <= 16
+        plan.available = ok
+        plan.reason = ok
+          ? `扬声器总数 ${speakerCount} ≤ 16，可选`
+          : `扬声器总数 ${speakerCount} > 16，超出 16 通道上限，不可选`
+      }
     } else {
       plan.available = true
-      plan.reason = '输出卡最多 3 张（12 通道），不足部分用 BOB2 扩展'
+      plan.reason = commercial
+        ? '商用配置：所有设备数量手动填写，不做自动计算'
+        : '输出卡最多 3 张（12 通道），不足部分用 BOB2 扩展'
     }
   }
   return plans
@@ -155,7 +200,7 @@ export interface AutoQtyResult {
 }
 
 /**
- * 方案一输出卡与 BOB2 自动数量
+ * 方案一输出卡与 BOB2 自动数量（仅演出市场调用；R25：商用市场不做自动计算）
  * - 每张输出卡 4 通道，接 4 只扬声器
  * - 输入卡固定 1 张，输出卡 + 输入卡 ≤ 4 张 → 输出卡最多 3 张
  * - 输出卡通道不足时，BOB2 补充，每台 8 通道，无数量上限
